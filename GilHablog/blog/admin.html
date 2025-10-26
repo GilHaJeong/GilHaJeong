@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시물 작성 및 분석 - AI Concept Blog</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2d5aa0;
+            --accent-color: #4299e1;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --background-light: #f7fafc;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--background-light);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .editor-section {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .editor-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        #post-content {
+            min-height: 400px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #2f855a;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: var(--white);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .analysis-section {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .analysis-section h2 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .analysis-status {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .status-idle {
+            background: var(--background-light);
+            color: var(--text-light);
+        }
+
+        .status-analyzing {
+            background: #fef5e7;
+            color: var(--warning-color);
+        }
+
+        .status-complete {
+            background: #e6f7ed;
+            color: var(--success-color);
+        }
+
+        .concepts-preview {
+            margin-top: 1.5rem;
+        }
+
+        .concepts-preview h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .concept-item {
+            background: var(--background-light);
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .concept-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .concept-score {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: var(--background-light);
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+        .help-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .preview-section {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .preview-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .preview-content {
+            line-height: 1.8;
+        }
+
+        .preview-content h1,
+        .preview-content h2,
+        .preview-content h3 {
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .preview-content p {
+            margin-bottom: 1rem;
+        }
+
+        .preview-content code {
+            background: var(--background-light);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Monaco', monospace;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #e6f7ed;
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-info {
+            background: #e6f2ff;
+            color: var(--accent-color);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-section {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>게시물 작성 및 AI 분석</h1>
+            <a href="../index.html" class="back-link">← 메인으로 돌아가기</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="alert alert-info">
+            게시물을 작성한 후 "AI 분석" 버튼을 클릭하면 자동으로 주요 개념을 추출합니다.
+            분석이 완료되면 "게시하기"를 눌러 블로그에 등록하세요.
+        </div>
+
+        <div class="main-content">
+            <div class="editor-section">
+                <h2>게시물 작성</h2>
+
+                <form id="post-form">
+                    <div class="form-group">
+                        <label for="post-title">제목</label>
+                        <input type="text" id="post-title" placeholder="게시물 제목을 입력하세요" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-author">작성자 (선택)</label>
+                        <input type="text" id="post-author" placeholder="작성자 이름">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-content">내용 (Markdown 지원)</label>
+                        <textarea id="post-content" placeholder="게시물 내용을 Markdown 형식으로 작성하세요...
+
+예시:
+# 제목
+## 부제목
+
+본문 내용...
+
+- 목록 항목 1
+- 목록 항목 2
+
+**굵은 글씨** *기울임*" required></textarea>
+                        <p class="help-text">Markdown 문법을 사용할 수 있습니다. AI가 자동으로 분석하여 주요 개념을 추출합니다.</p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" onclick="analyzePost()">🤖 AI 분석</button>
+                        <button type="button" class="btn btn-warning" onclick="previewPost()">👁️ 미리보기</button>
+                        <button type="submit" class="btn btn-success" id="publish-btn" disabled>✅ 게시하기</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="analysis-section">
+                <h2>AI 분석 결과</h2>
+
+                <div class="analysis-status status-idle" id="analysis-status">
+                    분석 대기 중
+                </div>
+
+                <div class="stats-grid" id="stats-grid" style="display: none;">
+                    <div class="stat-box">
+                        <div class="stat-value" id="word-count">0</div>
+                        <div class="stat-label">단어 수</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="reading-time">0분</div>
+                        <div class="stat-label">읽기 시간</div>
+                    </div>
+                </div>
+
+                <div class="concepts-preview" id="concepts-preview" style="display: none;">
+                    <h3>추출된 주요 개념 (Top 10)</h3>
+                    <div id="concepts-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section" id="preview-section" style="display: none;">
+            <h2>미리보기</h2>
+            <div class="preview-content" id="preview-content"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="assets/js/ai-analyzer.js"></script>
+    <script>
+        let analyzedData = null;
+
+        function analyzePost() {
+            const title = document.getElementById('post-title').value;
+            const content = document.getElementById('post-content').value;
+
+            if (!title || !content) {
+                alert('제목과 내용을 모두 입력해주세요.');
+                return;
+            }
+
+            // 분석 시작
+            const statusEl = document.getElementById('analysis-status');
+            statusEl.className = 'analysis-status status-analyzing';
+            statusEl.textContent = 'AI가 분석 중입니다...';
+
+            // AI 분석 실행
+            setTimeout(() => {
+                analyzedData = analyzeContent(title, content);
+                displayAnalysisResults(analyzedData);
+
+                statusEl.className = 'analysis-status status-complete';
+                statusEl.textContent = '✅ 분석 완료!';
+
+                document.getElementById('publish-btn').disabled = false;
+            }, 1500);
+        }
+
+        function displayAnalysisResults(data) {
+            // 통계 표시
+            document.getElementById('stats-grid').style.display = 'grid';
+            document.getElementById('word-count').textContent = data.wordCount;
+            document.getElementById('reading-time').textContent = data.readingTime + '분';
+
+            // 개념 표시
+            document.getElementById('concepts-preview').style.display = 'block';
+            const conceptsList = document.getElementById('concepts-list');
+            conceptsList.innerHTML = '';
+
+            data.concepts.forEach(concept => {
+                const div = document.createElement('div');
+                div.className = 'concept-item';
+                div.innerHTML = `
+                    <span class="concept-name">${concept.name}</span>
+                    <span class="concept-score">${concept.score.toFixed(2)}</span>
+                `;
+                conceptsList.appendChild(div);
+            });
+        }
+
+        function previewPost() {
+            const content = document.getElementById('post-content').value;
+            if (!content) {
+                alert('내용을 입력해주세요.');
+                return;
+            }
+
+            const previewSection = document.getElementById('preview-section');
+            const previewContent = document.getElementById('preview-content');
+
+            previewContent.innerHTML = marked.parse(content);
+            previewSection.style.display = 'block';
+            previewSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('post-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!analyzedData) {
+                alert('먼저 AI 분석을 실행해주세요.');
+                return;
+            }
+
+            const title = document.getElementById('post-title').value;
+            const author = document.getElementById('post-author').value || '익명';
+            const content = document.getElementById('post-content').value;
+
+            const post = {
+                id: Date.now().toString(),
+                title: title,
+                author: author,
+                content: content,
+                date: new Date().toISOString(),
+                concepts: analyzedData.concepts.map(c => c.name),
+                wordCount: analyzedData.wordCount,
+                readingTime: analyzedData.readingTime
+            };
+
+            // localStorage에 저장
+            savePost(post);
+
+            alert('게시물이 성공적으로 등록되었습니다!');
+            window.location.href = '../index.html';
+        });
+
+        function savePost(post) {
+            // 게시물 목록 가져오기
+            let posts = JSON.parse(localStorage.getItem('posts') || '[]');
+            posts.unshift(post);
+            localStorage.setItem('posts', JSON.stringify(posts));
+
+            // 개념 데이터 업데이트
+            updateConceptsData(post);
+        }
+
+        function updateConceptsData(post) {
+            let conceptsData = JSON.parse(localStorage.getItem('conceptsData') || '{"nodes": [], "links": []}');
+
+            // 새로운 개념 노드 추가
+            post.concepts.forEach(concept => {
+                if (!conceptsData.nodes.find(n => n.id === concept)) {
+                    conceptsData.nodes.push({
+                        id: concept,
+                        name: concept,
+                        posts: [post.id],
+                        val: 1
+                    });
+                } else {
+                    const node = conceptsData.nodes.find(n => n.id === concept);
+                    if (!node.posts.includes(post.id)) {
+                        node.posts.push(post.id);
+                        node.val++;
+                    }
+                }
+            });
+
+            // 개념 간 연결 추가
+            for (let i = 0; i < post.concepts.length; i++) {
+                for (let j = i + 1; j < post.concepts.length; j++) {
+                    const source = post.concepts[i];
+                    const target = post.concepts[j];
+
+                    const existing = conceptsData.links.find(
+                        l => (l.source === source && l.target === target) ||
+                             (l.source === target && l.target === source)
+                    );
+
+                    if (!existing) {
+                        conceptsData.links.push({
+                            source: source,
+                            target: target,
+                            value: 1
+                        });
+                    } else {
+                        existing.value++;
+                    }
+                }
+            }
+
+            localStorage.setItem('conceptsData', JSON.stringify(conceptsData));
+        }
+    </script>
+</body>
+</html>
