@@ -1,740 +1,243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strategic Intelligence Consulting - AI-Driven Transformation</title>
-    <meta name="description" content="Strategic Intelligence for AI-Driven Transformation. Expert consulting in AI strategy, global business transformation, and policy governance.">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        :root {
-            --primary-color: #1a365d;
-            --secondary-color: #2d5aa0;
-            --accent-color: #4299e1;
-            --text-dark: #2d3748;
-            --text-light: #718096;
-            --background-light: #f7fafc;
-            --white: #ffffff;
-            --success-color: #38a169;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Header */
-        header {
-            background: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--accent-color);
-        }
-        
-        .cta-button {
-            background: var(--accent-color);
-            color: var(--white);
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-            text-decoration: none;
-        }
-        
-        .cta-button:hover {
-            background: var(--secondary-color);
-        }
-        
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--white);
-            padding: 120px 0 80px;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-        
-        .hero-subtitle {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-        
-        .stat-item {
-            text-align: center;
-        }
-        
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            display: block;
-        }
-        
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.8;
-        }
-        
-        /* Services Section */
-        .services {
-            padding: 80px 0;
-            background: var(--background-light);
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-        
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-        
-        .section-subtitle {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-        
-        .service-card {
-            background: var(--white);
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-        
-        .service-card.primary {
-            border-left: 4px solid var(--accent-color);
-        }
-        
-        .service-card.secondary {
-            border-left: 4px solid var(--success-color);
-        }
-        
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--accent-color);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
-            color: var(--white);
-        }
-        
-        .service-card.secondary .service-icon {
-            background: var(--success-color);
-        }
-        
-        .service-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--primary-color);
-        }
-        
-        .service-description {
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-        
-        .service-features {
-            list-style: none;
-        }
-        
-        .service-features li {
-            margin-bottom: 0.5rem;
-            position: relative;
-            padding-left: 1.5rem;
-            color: var(--text-dark);
-        }
-        
-        .service-features li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--success-color);
-            font-weight: bold;
-        }
-        
-        /* Methodology Section */
-        .methodology {
-            padding: 80px 0;
-            background: var(--white);
-        }
-        
-        .methodology-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        
-        .methodology-steps {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-        
-        .step-number {
-            background: var(--accent-color);
-            color: var(--white);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-        
-        .step-content h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--primary-color);
-        }
-        
-        .step-content p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-        }
-        
-        .methodology-visual {
-            background: var(--background-light);
-            padding: 3rem;
-            border-radius: 10px;
-            text-align: center;
-        }
-        
-        /* CTA Section */
-        .cta-section {
-            background: var(--primary-color);
-            color: var(--white);
-            padding: 60px 0;
-            text-align: center;
-        }
-        
-        .cta-content h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-        
-        .cta-content p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .btn-primary {
-            background: var(--accent-color);
-            color: var(--white);
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-            text-decoration: none;
-            display: inline-block;
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            padding: 1rem 2rem;
-            border: 2px solid var(--white);
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-block;
-        }
-        
-        .btn-secondary:hover {
-            background: var(--white);
-            color: var(--primary-color);
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--text-dark);
-            color: var(--white);
-            padding: 3rem 0 1rem;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-section h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-        
-        .footer-section ul {
-            list-style: none;
-        }
-        
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-        
-        .footer-section ul li a {
-            color: #a0aec0;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-section ul li a:hover {
-            color: var(--white);
-        }
-        
-        .footer-bottom {
-            border-top: 1px solid #4a5568;
-            padding-top: 1rem;
-            text-align: center;
-            color: #a0aec0;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero-stats {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-            
-            .methodology-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-        
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .service-card {
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
-        
-        .service-card:nth-child(2) {
-            animation-delay: 0.1s;
-        }
-        
-        .service-card:nth-child(3) {
-            animation-delay: 0.2s;
-        }
-        
-        .service-card:nth-child(4) {
-            animation-delay: 0.3s;
-        }
-        
-        .service-card:nth-child(5) {
-            animation-delay: 0.4s;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사용자 작업 현황판 범용 제품 개념 v0.1</title>
+  <meta
+    name="description"
+    content="ChatGPT 사용자 작업 현황판(Universal Work Status Board) 범용 제품 개념 문서 v0.1"
+  />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --border: #e5e7eb;
+      --ok: #166534;
+      --warn: #9a3412;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+    }
+
+    aside {
+      position: sticky;
+      top: 16px;
+      height: fit-content;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    aside h1 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .version {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 2px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    main {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    section + section {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+    }
+
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 10px 20px; padding: 0; }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fbfdff;
+      margin-bottom: 12px;
+    }
+
+    .state-list li { margin-bottom: 6px; }
+    .highlight {
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin: 8px 0;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .badge-ok { background: #dcfce7; color: var(--ok); }
+    .badge-warn { background: #ffedd5; color: var(--warn); }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+
+      aside {
+        position: static;
+      }
+
+      main { padding: 18px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <nav class="container">
-            <div class="logo">Strategic Intelligence</div>
-            <ul class="nav-links">
-                <li><a href="#services">Services</a></li>
-                <li><a href="#methodology">Methodology</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <a href="#contact" class="cta-button">Get Started</a>
-        </nav>
-    </header>
+  <div class="layout">
+    <aside>
+      <h1>사용자 작업 현황판<br />범용 제품 개념</h1>
+      <span class="version">v0.1</span>
+      <nav>
+        <a href="#s0">0. 문서 성격</a>
+        <a href="#s1">1~3. 핵심 개념/의미</a>
+        <a href="#s2">4~7. 문제/구조/상태/탐색</a>
+        <a href="#s3">8~10. 화면/모듈/원칙</a>
+        <a href="#s4">11. 사용자 인식 확장</a>
+        <a href="#s5">12~14. 확장/운영/최종 정의</a>
+      </nav>
+    </aside>
 
-    <section class="hero">
-        <div class="container">
-            <h1>Strategic Intelligence for<br>AI-Driven Transformation</h1>
-            <p class="hero-subtitle">Expert consulting in AI strategy, global business transformation, and policy governance. We make strategy real through data-driven insights and practical execution.</p>
-            <a href="#services" class="cta-button" style="font-size: 1.1rem; padding: 1rem 2rem;">Explore Our Services</a>
-            
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-number">50+</span>
-                    <span class="stat-label">Global Projects</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">95%</span>
-                    <span class="stat-label">Client Satisfaction</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">15+</span>
-                    <span class="stat-label">Years Experience</span>
-                </div>
-            </div>
+    <main>
+      <section id="s0">
+        <h2>0. 문서 성격</h2>
+        <p>이 문서는 특정 프로젝트 회고가 아니라, 향후 OpenAI가 모든 사용자를 대상으로 제공할 수 있는 <strong>범용 작업 현황판(Universal Work Status Board)</strong> 기능의 제품 기준 문서다.</p>
+        <p class="highlight">핵심 목적: 사용자가 ChatGPT 안에서 “어디까지 왔고 무엇을 이어야 하는지”를 즉시 판독하도록 돕는 운영형 인터페이스를 정의한다.</p>
+      </section>
+
+      <section id="s1">
+        <h2>1~3. 핵심 개념과 제품 본질</h2>
+        <div class="card">
+          <p><span class="badge badge-ok">핵심</span>현황판은 단순 기록창이 아니라, 사고·작업 흐름을 운영 가능한 구조로 변환하는 메타 인터페이스다.</p>
+          <ul>
+            <li>어떤 주제/프로젝트를 진행했는가</li>
+            <li>어떤 세션/분기점이 형성되었는가</li>
+            <li>현재 상태가 무엇인가</li>
+            <li>재개하려면 어디서 시작해야 하는가</li>
+          </ul>
         </div>
-    </section>
+        <p>기간은 본질이 아니라 필터이며, 본질은 <strong>흐름 구조화 + 재진입 가능성</strong> 확보다.</p>
+      </section>
 
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Core Services</h2>
-                <p class="section-subtitle">Comprehensive consulting services focused on strategic transformation and sustainable growth</p>
-            </div>
-            
-            <div class="services-grid">
-                <div class="service-card primary">
-                    <div class="service-icon">🤖</div>
-                    <h3 class="service-title">AI Strategy & Digital Transformation</h3>
-                    <p class="service-description">End-to-end AI strategy development from readiness assessment to implementation and governance frameworks.</p>
-                    <ul class="service-features">
-                        <li>AI readiness assessment & strategic roadmap</li>
-                        <li>Ethical AI framework & governance design</li>
-                        <li>Implementation & change management</li>
-                        <li>ROI measurement & optimization</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card primary">
-                    <div class="service-icon">🌍</div>
-                    <h3 class="service-title">Global Business Strategy</h3>
-                    <p class="service-description">Strategic transformation and international market entry strategies tailored to your business objectives.</p>
-                    <ul class="service-features">
-                        <li>Market entry & expansion strategy</li>
-                        <li>Business model innovation</li>
-                        <li>Competitive analysis & positioning</li>
-                        <li>Strategic partnership development</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card primary">
-                    <div class="service-icon">⚖️</div>
-                    <h3 class="service-title">Policy & Governance Consulting</h3>
-                    <p class="service-description">Expert guidance on regulatory compliance, policy analysis, and stakeholder engagement strategies.</p>
-                    <ul class="service-features">
-                        <li>Regulatory compliance strategy</li>
-                        <li>Policy impact analysis</li>
-                        <li>Government relations & advocacy</li>
-                        <li>Risk management & mitigation</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card secondary">
-                    <div class="service-icon">🎨</div>
-                    <h3 class="service-title">Cultural Content Strategy</h3>
-                    <p class="service-description">Specialized consulting for cultural content globalization and cross-cultural marketing strategies.</p>
-                    <ul class="service-features">
-                        <li>Content localization & adaptation</li>
-                        <li>Cross-cultural market analysis</li>
-                        <li>Brand positioning strategies</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card secondary">
-                    <div class="service-icon">📊</div>
-                    <h3 class="service-title">Data-Driven Intelligence</h3>
-                    <p class="service-description">Advanced analytics and visualization solutions to support strategic decision-making processes.</p>
-                    <ul class="service-features">
-                        <li>Strategic data visualization</li>
-                        <li>Performance measurement systems</li>
-                        <li>Predictive analytics & forecasting</li>
-                    </ul>
-                </div>
-            </div>
+      <section id="s2">
+        <h2>4~7. 해결 문제, 구조 단위, 상태 체계, 탐색 구조</h2>
+        <div class="card">
+          <p><span class="badge badge-warn">문제</span>흐름 분절, 상태 불명확, 재진입 어려움, 산출물 파편화, 기간 탐색 한계, 작업 기억 보조 필요를 해결해야 한다.</p>
         </div>
-    </section>
+        <p><strong>기본 단위 5개:</strong> 프로젝트, 세션, 작업 항목, 산출물, 재진입 포인트.</p>
+        <p><strong>상태 표준안:</strong></p>
+        <ul class="state-list">
+          <li>포착됨 → 정의됨 → 구조화됨 → 확장됨 → 준비됨</li>
+          <li>진행 중 → 보류됨 → 고정됨 → 완료됨</li>
+        </ul>
+        <p>탐색은 전체 누적/최근 활동/사용자 지정 기간/프로젝트 시작 이후/마지막 재개 이후/상태 변화 기준을 지원해야 한다.</p>
+      </section>
 
-    <section id="methodology" class="methodology">
-        <div class="container">
-            <div class="methodology-grid">
-                <div>
-                    <h2 class="section-title">Our Methodology</h2>
-                    <p class="section-subtitle" style="text-align: left; margin-bottom: 2rem;">A proven approach that combines strategic thinking with practical execution, ensuring sustainable transformation and measurable results.</p>
-                    
-                    <div class="methodology-steps">
-                        <div class="step">
-                            <div class="step-number">1</div>
-                            <div class="step-content">
-                                <h3>Strategic Assessment</h3>
-                                <p>Comprehensive analysis of current state, challenges, and opportunities using data-driven insights.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="step">
-                            <div class="step-number">2</div>
-                            <div class="step-content">
-                                <h3>Solution Design</h3>
-                                <p>Custom strategy development with clear roadmaps, governance frameworks, and success metrics.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="step">
-                            <div class="step-number">3</div>
-                            <div class="step-content">
-                                <h3>Implementation</h3>
-                                <p>Hands-on execution support with change management and continuous optimization.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="step">
-                            <div class="step-number">4</div>
-                            <div class="step-content">
-                                <h3>Sustainable Impact</h3>
-                                <p>Ongoing monitoring, capability building, and adaptation to ensure lasting transformation.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="methodology-visual">
-                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Strategy ➜ Execution ➜ Results</h3>
-                    <p style="color: var(--text-light);">We bridge the gap between strategic vision and practical implementation, ensuring that bold ideas become measurable business value.</p>
-                    <div style="margin-top: 2rem; padding: 1.5rem; background: var(--white); border-radius: 8px; border-left: 4px solid var(--accent-color);">
-                        <strong style="color: var(--primary-color);">"Making Strategy Real"</strong><br>
-                        <span style="color: var(--text-light); font-size: 0.9rem;">Our commitment to turning vision into reality</span>
-                    </div>
-                </div>
-            </div>
+      <section id="s3">
+        <h2>8~10. 화면 핵심 정보, 기능 모듈, 설계 원칙</h2>
+        <ol>
+          <li>지금 진행 중인 핵심 작업(3~5개)</li>
+          <li>최근 상태 변화 로그</li>
+          <li>프로젝트별 진행도</li>
+          <li>세션 분기 구조</li>
+          <li>산출물 연결</li>
+          <li>재진입 안내/즉시 이어가기</li>
+        </ol>
+        <div class="card">
+          <p><strong>핵심 모듈:</strong> 전체 상황판, 프로젝트 보드, 세션 흐름 맵, 상태 변화 로그, 재진입 지원, 사용자 정의 개념 반영.</p>
+          <p><strong>설계 원칙:</strong> 기록보다 판독, 시간보다 흐름, 완료보다 재개, 사용자 관점, 수정 가능 구조.</p>
         </div>
-    </section>
+      </section>
 
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Transform Your Business?</h2>
-                <p>Let's discuss how our strategic intelligence can accelerate your transformation journey and drive sustainable growth.</p>
-                
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn-primary">Schedule Consultation</a>
-                    <a href="#services" class="btn-secondary">View Case Studies</a>
-                </div>
-            </div>
-        </div>
-    </section>
+      <section id="s4">
+        <h2>11. 사용자 인식 확장 레이어</h2>
+        <p>현황판은 작업 관리에서 나아가 <strong>User Usage Intelligence Layer</strong>로 확장될 수 있어야 한다.</p>
+        <ul>
+          <li><strong>사용 스타일 분석:</strong> 탐색형/구조 설계형/실행 지향형/누적 관리형/반복 정련형/협업 확장형</li>
+          <li><strong>진화 단계 인식:</strong> 기초 사용 → 정리 사용 → 구조 사용 → 운영 사용 → 하네스 지향</li>
+          <li><strong>사용 컨디션 분석:</strong> 분기 과다, 재진입 반복, 보류 누적 등 운영 신호 기반</li>
+          <li><strong>다음 사용 환경 추천:</strong> 대화형 유지, 프로젝트 중심 전환, 문서/코드/지식관리/자동화 환경 이동 제안</li>
+        </ul>
+      </section>
 
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Strategic Intelligence</h3>
-                    <p style="color: #a0aec0; margin-bottom: 1rem;">Transforming businesses through strategic AI implementation, global market insights, and governance excellence.</p>
-                    <p style="color: #a0aec0;">📧 contact@strategicintelligence.com</p>
-                    <p style="color: #a0aec0;">📞 +1 (555) 123-4567</p>
-                </div>
-                
-                <div class="footer-section">
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="#services">AI Strategy & Transformation</a></li>
-                        <li><a href="#services">Global Business Strategy</a></li>
-                        <li><a href="#services">Policy & Governance</a></li>
-                        <li><a href="#services">Cultural Content Strategy</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h3>Industries</h3>
-                    <ul>
-                        <li><a href="#">Technology & Software</a></li>
-                        <li><a href="#">Financial Services</a></li>
-                        <li><a href="#">Healthcare & Life Sciences</a></li>
-                        <li><a href="#">Government & Public Sector</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h3>Resources</h3>
-                    <ul>
-                        <li><a href="#">Case Studies</a></li>
-                        <li><a href="#">White Papers</a></li>
-                        <li><a href="#">Industry Insights</a></li>
-                        <li><a href="#">AI Readiness Assessment</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2025 Strategic Intelligence Consulting. All rights reserved. | Privacy Policy | Terms of Service</p>
-            </div>
-        </div>
-    </footer>
+      <section id="s5">
+        <h2>12~14. 확장 가능성, 운영 방식, 최종 정의</h2>
+        <p>향후 자동 분류, 보류 재점화, 협업 확장, 캘린더·파일·Codex 통합, 진화 지도, 환경 추천까지 확장 가능하다.</p>
+        <p>문서는 전면 재작성보다 <strong>부분 수정 방식</strong>으로 운영하며, 섹션 단위 업데이트를 기본 정책으로 한다.</p>
+        <p class="highlight">최종 정의: 사용자 작업 현황판은 누적된 대화와 작업 흐름을 즉시 판독·재개 가능한 운영 구조로 재구성하는 범용 제품 기능이다.</p>
+      </section>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-                header.style.backdropFilter = 'blur(10px)';
-            } else {
-                header.style.background = '#ffffff';
-                header.style.backdropFilter = 'none';
-            }
-        });
-
-        // Service card hover effects
-        document.querySelectorAll('.service-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-8px) scale(1.02)';
-            });
-            
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0) scale(1)';
-            });
-        });
-
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe elements for animation
-        document.querySelectorAll('.service-card, .step').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
-    </script>
+      <footer>
+        본 페이지는 “사용자 작업 현황판 범용 제품 개념 v0.1”의 제품 정의 내용을 웹 문서 형태로 정리한 초안이다.
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
